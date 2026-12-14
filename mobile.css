@@ -1,0 +1,148 @@
+/* ===== تنسيق الموبايل (أندرويد) ===== */
+html,body{height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body.mobile{font-size:14px}
+body.mobile #titlebar{display:none}
+body.mobile #app{height:100%;flex-direction:column}
+body.mobile .main{padding:calc(14px + env(safe-area-inset-top)) 14px calc(86px + env(safe-area-inset-bottom));gap:14px;cursor:auto}
+
+/* شريط التنقل السفلي */
+body.mobile .side{position:fixed;bottom:0;left:0;right:0;width:auto;height:calc(64px + env(safe-area-inset-bottom));padding:0 4px env(safe-area-inset-bottom);flex-direction:row;align-items:stretch;gap:0;border-left:0;border-top:1px solid #2A2D32;background:#17191C;z-index:40;overflow:hidden}
+body.mobile .side .logo,body.mobile .side .cap,body.mobile .side .pname,body.mobile .side .bk,body.mobile .side .sp,body.mobile .side [data-act="lock"]{display:none}
+body.mobile .side .nav{flex:1 1 0;min-width:0;height:auto;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;font-size:10.5px;border-radius:10px;margin:6px 1px;text-align:center}
+body.mobile .side .nav span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.mobile .side .nav svg{width:21px;height:21px}
+body.mobile .side .nav.on{background:#2B2719}
+
+/* رأس الصفحة */
+body.mobile .ph{flex-direction:column;align-items:stretch;gap:12px}
+body.mobile .ph h1{font-size:18px;line-height:1.45}
+body.mobile .ph .ico{width:34px;height:34px;flex:none}
+body.mobile .ph .ti{align-items:flex-start}
+body.mobile .ph .sub{font-size:12px;gap:6px}
+body.mobile .ph .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex-wrap:wrap}
+body.mobile .ph .acts .btn{height:44px;padding:0 6px;font-size:12.5px;gap:5px;justify-content:center}
+body.mobile .ph .acts .btn.gold,body.mobile .ph .acts .btn.blue{grid-column:span 2;font-size:14px}
+body.mobile .ph .acts .btn span{display:inline!important}
+body.mobile .ph .acts .btn:only-child{grid-column:1/-1}
+
+/* الكروت والأرقام */
+body.mobile .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.mobile .kpi{padding:12px 12px}
+body.mobile .kpi .v{font-size:17px}
+body.mobile .kpi .l,body.mobile .kpi .n{font-size:11px}
+body.mobile .bal{padding:14px;flex-direction:column;align-items:flex-start;gap:8px}
+body.mobile .bal .v{font-size:26px;align-self:flex-end}
+
+/* الفلاتر */
+body.mobile .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body.mobile .filters .search{grid-column:1/-1;width:auto}
+body.mobile .filters select.inp{min-width:0;width:100%;height:42px}
+body.mobile .filters .seg{grid-column:1/-1}
+body.mobile .filters .seg button{flex:1}
+body.mobile .filters .sp{display:none}
+body.mobile #expCount{grid-column:1/-1}
+body.mobile .inp{height:46px;font-size:15px}
+
+/* جدول المصروفات ← كروت */
+body.mobile #expTable{overflow:visible!important;background:transparent;border:0;box-shadow:none}
+body.mobile #expTable .t,body.mobile #expTable .t tbody{display:block;width:100%}
+body.mobile #expTable .t thead{display:none}
+body.mobile #expTable .t tr.grp{display:block;margin:8px 0 6px}
+body.mobile #expTable .t tr.grp td{display:block;background:transparent;border:0;height:auto;padding:4px 2px}
+body.mobile #expTable .t tr.er{display:flex;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 12px 8px;margin-bottom:10px;gap:4px 8px}
+body.mobile #expTable .t tr.er td{display:block;border:0;height:auto;padding:0;background:transparent!important}
+body.mobile #expTable .t td.desc{order:1;flex:1 1 calc(100% - 130px);min-width:0;font-size:14.5px;font-weight:600;color:var(--text)}
+body.mobile #expTable .t td.e-amt{order:2;flex:none;font-size:15.5px;color:var(--text)}
+body.mobile #expTable .t td.e-seq,body.mobile #expTable .t td.e-date,body.mobile #expTable .t td.e-cat,body.mobile #expTable .t td.e-type,body.mobile #expTable .t td.e-sup{order:3;font-size:12px;color:var(--muted)!important;text-align:right}
+body.mobile #expTable .t td.e-seq::before{content:'#'}
+body.mobile #expTable .t td.e-date::before,body.mobile #expTable .t td.e-cat::before,body.mobile #expTable .t td.e-type::before,body.mobile #expTable .t td.e-sup::before{content:'· ';color:var(--dim)}
+body.mobile #expTable .t tr.er::after{content:'';order:4;flex-basis:100%;height:6px;border-bottom:1px solid var(--line)}
+body.mobile #expTable .t td.e-kind{order:5}
+body.mobile #expTable .t td.e-app{order:6}
+body.mobile #expTable .t td.e-inv{order:7}
+body.mobile #expTable .t td.acts-cell{order:8;margin-right:auto;width:auto}
+body.mobile #expTable .ib{width:40px;height:40px}
+
+/* الجداول الأخرى: تمرير أفقي */
+body.mobile .card{border-radius:12px}
+body.mobile .t td{font-size:13px}
+body.mobile .t td.desc{min-width:180px}
+
+/* المشاريع */
+body.mobile .pgrid{grid-template-columns:1fr;gap:12px}
+body.mobile .pcard{padding:16px}
+
+/* النوافذ ← تملأ الشاشة من تحت */
+body.mobile .overlay{inset:0;padding:0;align-items:flex-end}
+body.mobile .modal,body.mobile .modal.wide{width:100%;max-width:100%;max-height:calc(100% - 28px);border-radius:16px 16px 0 0;transform:none!important;padding-bottom:env(safe-area-inset-bottom)}
+body.mobile .modal .mh{padding:14px 16px}
+body.mobile .modal .mb{padding:14px 16px;gap:14px}
+body.mobile .modal .mf{padding:10px 16px 14px;flex-wrap:wrap}
+body.mobile .modal .mf .btn{flex:1 1 auto;height:46px}
+body.mobile .modal .mh.drag{cursor:auto}
+body.mobile .grid2,body.mobile .grid3{grid-template-columns:1fr}
+body.mobile .modal .grid2{grid-template-columns:1fr}
+body.mobile .tchips{flex-wrap:wrap}
+
+/* التقارير */
+body.mobile .replay,body.mobile .rep-layout{flex-direction:column}
+body.mobile .preview{padding:8px;order:2}
+body.mobile .preview iframe{height:520px}
+body.mobile .grid3 .btn{height:46px}
+
+/* الإشعارات */
+body.mobile #toasts{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}
+body.mobile .toast{font-size:13.5px}
+
+/* الإعدادات: إخفاء ما يخص الكمبيوتر */
+body.mobile .desktop-only{display:none!important}
+body.mobile .about{align-items:flex-start}
+body.mobile .split{flex-direction:column;gap:14px}
+body.mobile .repside{width:auto!important}
+body.mobile .rcard{padding:12px 14px}
+body.mobile .ph .acts .btn.projfile.sm{grid-column:span 2;font-size:14px}
+body.mobile .repside .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.mobile .preview{display:block;overflow:hidden}
+body.mobile .preview iframe{width:794px!important;max-width:none;height:1123px;zoom:var(--pz,.45)}
+body.mobile #expTable .t td.nil{display:none!important}
+
+/* أزرار رأس الصفحة لا تخرج عن إطارها */
+body.mobile .ph .acts .btn{min-width:0;overflow:hidden;white-space:nowrap}
+body.mobile .ph .acts:has([data-act=editPrev]){grid-template-columns:repeat(3,minmax(0,1fr))}
+body.mobile .ph .acts .btn[data-act=editPrev]{grid-column:1/-1;font-size:14px}
+/* أزرار الاختيار (حسب البند / الفني / النوع) داخل إطارها */
+body.mobile .seg{display:flex;width:100%;box-sizing:border-box}
+body.mobile .seg button{flex:1 1 0;min-width:0;height:auto;min-height:40px;padding:6px 4px;font-size:13px;line-height:1.3;white-space:normal;text-align:center}
+
+/* لا تنكمش البطاقات داخل الصفحة (كان جدول الدفعات يختفي) */
+body.mobile .main > *{flex-shrink:0}
+
+/* الدفعات كبطاقات على الموبايل */
+body.mobile #payTable{overflow:visible!important;background:transparent;border:0;padding:0}
+body.mobile #payTable .t,body.mobile #payTable .t tbody{display:block;width:100%}
+body.mobile #payTable .t thead{display:none}
+body.mobile #payTable .t tr.pr{display:flex;flex-wrap:wrap;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;gap:6px 10px}
+body.mobile #payTable .t tr.pr td{display:block;border:0;height:auto;padding:0;background:transparent!important}
+body.mobile #payTable .t td.p-seq{order:1;font-size:12px}
+body.mobile #payTable .t td.p-seq::before{content:'#'}
+body.mobile #payTable .t td.p-date{order:2;font-size:15px;font-weight:600;color:var(--text)}
+body.mobile #payTable .t td.p-desc{display:none!important}
+body.mobile #payTable .t tr.prev td.p-desc{display:block!important;order:2}
+body.mobile #payTable .t td.p-amt{order:3;margin-right:auto;font-size:16px;font-weight:700;color:var(--text)}
+body.mobile #payTable .t td.p-meth{order:4}
+body.mobile #payTable .t td.p-note{order:5;flex:1 1 100%;font-size:13px}
+body.mobile #payTable .t td.acts-cell{order:6;flex:1 1 100%;display:flex!important;gap:8px;justify-content:flex-end;border-top:1px solid var(--line)!important;padding-top:8px}
+body.mobile #payTable .t td.acts-cell .ib{width:44px;height:40px}
+body.mobile #payTable .t td.nil{display:none!important}
+
+/* مقبض الترتيب في بطاقة المصروف */
+body.mobile #expTable .t td.e-grip{order:0;display:flex!important;align-items:center;margin-left:2px}
+body.mobile #expTable .t td.e-grip .grip{width:30px;height:38px;background:rgba(255,255,255,.04)}
+body.mobile #expTable .t td.desc{flex:1 1 calc(100% - 170px)}
+body.mobile #expTable .t tr.er.drop-b{box-shadow:0 -3px 0 var(--gold)}
+body.mobile #expTable .t tr.er.drop-a{box-shadow:0 3px 0 var(--gold)}
+body.mobile #expTable .t tr.er.dragging{opacity:.6;border-color:var(--gold)}
+body.mobile #expTable .t tr.er::before{content:'';order:3;flex-basis:100%;height:0}
+/* خط ذهبي واحد فقط فوق أو تحت البطاقة أثناء السحب */
+body.mobile #expTable .t tr.er.drop-a td,body.mobile #expTable .t tr.er.drop-b td{box-shadow:none!important}
+body.mobile #expTable .t tr.er.dragging td{background:transparent!important;opacity:1}
